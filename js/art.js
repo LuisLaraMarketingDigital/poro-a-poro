@@ -18,7 +18,7 @@ const SKINS = [
 /* n: suciedad, espinillas, espinillas grandes, puntos negros, pelillos */
 const PEOPLE = [
   { name: 'Lola', line: 'Vengo de un festival con barro. No preguntes.', ...SKINS[0], eye: '74,130,96', hair: '122,62,34', style: 'long', band: '255,107,94', top: 'bow', lash: 1, freckles: 1, mask: '92,190,160', n: [5, 5, 0, 0, 0] },
-  { name: 'Bruno', line: 'Soy mecánico. La grasa del motor también cuenta, ¿no?', ...SKINS[1], eye: '92,58,34', hair: '44,30,26', style: 'short', band: '255,211,92', top: 'plain', stubble: 1, mask: '70,84,92', n: [7, 3, 0, 8, 0] },
+  { name: 'Bruno', line: 'Soy mecánico. La grasa del motor también cuenta, ¿no?', ...SKINS[1], eye: '92,58,34', hair: '44,30,26', style: 'short', band: '255,211,92', top: 'plain', stubble: 1, mask: '70,84,92', n: [7, 3, 0, 8, 4] },
   { name: 'Aisha', line: 'Mañana me caso y ha salido un volcán en mi frente.', ...SKINS[3], eye: '66,38,24', hair: '30,20,22', style: 'curly', band: '255,255,255', top: 'ears', lash: 1, mask: '236,178,74', n: [4, 6, 1, 7, 0] },
   { name: 'Mateo', line: 'Mi entrecejo tiene vida propia. Ayuda.', ...SKINS[2], eye: '60,40,28', hair: '34,24,22', style: 'short', band: '255,107,94', top: 'plain', stubble: 1, bushy: 1, mask: '92,190,160', n: [5, 6, 1, 9, 8] },
   { name: 'Carmen', line: 'Sesenta años y aún me salen granos. ¡Qué juventud!', ...SKINS[4], eye: '84,120,150', hair: '214,214,220', style: 'bun', band: '52,150,146', top: 'bow', lash: 1, wrinkle: 1, mask: '240,130,150', n: [6, 6, 2, 12, 6] },

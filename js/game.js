@@ -20,6 +20,8 @@ const TOOLS = {
   mask: { name: 'Mascarilla', tip: 'Extiende la mascarilla por toda la cara' },
 };
 const SURPRISE = PEOPLE.length;
+const GUIDED = 2; // los primeros clientes llevan ayuda; el resto, no
+const guided = () => G.idx < GUIDED;
 
 /* ---------- estado ---------- */
 const LK = 2, layer = () => { const c = document.createElement('canvas'); c.width = 420 * LK; c.height = 560 * LK; const x = c.getContext('2d'); x.scale(LK, LK); return x; };
@@ -112,8 +114,8 @@ function menu(i = G.idx) {
   $('play').disabled = !ok; $('play').textContent = ok ? 'Empezar' : 'Cerrado'; F.mood = .3; F.moodT = 0; show('menu');
 }
 let hintT = 0, hintBase = '';
-function hint(txt, warn) { const h = $('hint'); h.textContent = txt; h.classList.remove('warn'); if (warn) { void h.offsetWidth; h.classList.add('warn'); hintT = 2.2; } else { hintBase = txt; hintT = 0; } }
-function warn(txt) { if (hintT > 1.4) return; hint(txt, true); Snd.tone(300, .12, 'sine', .12, 220); buzz(30); }
+function hint(txt, warn, force) { const h = $('hint'), off = !guided() && !warn && !force; h.classList.toggle('off', off); if (off) { hintBase = ''; hintT = 0; h.classList.remove('warn'); return; } h.textContent = txt; h.classList.remove('warn'); if (warn) { void h.offsetWidth; h.classList.add('warn'); hintT = 2.2; } else { hintBase = txt; hintT = 0; } }
+function warn(txt) { if (hintT > 1.4) return; hint(guided() || !G.tool ? txt : 'Eso no funciona ahora', true); Snd.tone(300, .12, 'sine', .12, 220); buzz(30); }
 function buildTray() {
   const T = $('tray'), n = G.tools.length; T.style.setProperty('--n', n <= 5 ? n : Math.ceil(n / 2)); T.innerHTML = '';
   for (const k of G.tools) {
@@ -130,13 +132,13 @@ function refresh() {
   for (const b of $('tray').children) {
     const k = b.dataset.k, v = n[k], pct = k === 'foam' || k === 'water';
     let done = k === 'mask' ? G.phase === 'done' : k === 'roll' ? !v && nx === 'mask' : pct ? !G.dirty : !v;
-    b.classList.toggle('sel', k === G.tool); b.classList.toggle('done', done); b.classList.toggle('next', k === nx && G.phase === 'treat');
-    b.lastChild.textContent = done ? '✓' : v ? pct ? '' : v : ''; b.setAttribute('aria-pressed', k === G.tool);
+    b.classList.toggle('sel', k === G.tool); b.classList.toggle('done', done && guided()); b.classList.toggle('next', guided() && k === nx && G.phase === 'treat');
+    b.lastChild.textContent = !guided() ? '' : done ? '✓' : v ? pct ? '' : v : ''; b.setAttribute('aria-pressed', k === G.tool);
   }
   $('mclean').style.width = cleanliness() * 100 + '%'; $('mcalm').style.width = G.calm + '%'; $('score').textContent = G.score; $('combo').textContent = G.combo > 1 ? 'x' + G.combo : '';
 }
 function start() {
-  Snd.init(); buildTray(); G.tool = null; before = portrait(); show('play'); F.mood = 0; hint('Elige la espuma para empezar'); refresh(); requestAnimationFrame(() => { measure(); });
+  Snd.init(); buildTray(); G.tool = null; before = portrait(); show('play'); F.mood = 0; if (guided()) hint('Elige la espuma para empezar'); else { hint('Ahora sin ayuda. ¡Tú puedes!', false, true); hintBase = ''; hintT = 3; } refresh(); requestAnimationFrame(() => { measure(); });
 }
 function portrait() { const c = document.createElement('canvas'); c.width = 840; c.height = 1120; const x = c.getContext('2d'); x.scale(2, 2); x.translate(0, 0); const o = { ...F }; Object.assign(F, { open: 1, pain: 0, lx: 0, ly: 0 }); backdrop(x, 0, 0, 420, 560); person(x, false); Object.assign(F, o); return c; }
 
@@ -274,7 +276,7 @@ function person(c, live) {
   put(band);
 }
 function targets(c) { // anillos que señalan dónde usar el utensilio elegido
-  if (G.act || G.dirty || G.phase !== 'treat') return; const t = { swab: 'pim', loop: 'bh', tweez: 'hair', steam: 'bh', roll: 'red' }[G.tool]; if (!t) return;
+  if (!guided() || G.act || G.dirty || G.phase !== 'treat') return; const t = { swab: 'pim', loop: 'bh', tweez: 'hair', steam: 'bh', roll: 'red' }[G.tool]; if (!t) return;
   const a = .35 + .35 * Math.sin(G.t * 5); c.lineWidth = 2.4; c.strokeStyle = `rgba(255,255,255,${a + .2})`; for (const i of G.items) if (i.t === t && !(G.tool === 'steam' && i.open >= 1) && !(G.tool === 'loop' && i.open < 1)) { c.beginPath(); c.arc(i.x, i.y, (i.r || 4) + 8 + Math.sin(G.t * 5) * 1.5, 0, TAU); c.stroke(); }
 }
 function drawAct(c) {
@@ -284,7 +286,7 @@ function drawAct(c) {
       drawItem(c, P, it, G.t); const e = it.r * 1.05 + 3 - it.p * 5; c.save(); c.translate(it.x + e, it.y + 2); drawTool(c, 'swab', P, { rot: .5 }); c.restore(); c.save(); c.translate(it.x - e, it.y + 2); drawTool(c, 'swab', P, { rot: Math.PI - .5 }); c.restore();
       const R = it.r + 26, A = -Math.PI * 1.15, W = Math.PI * 1.3, ring = (p, q, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(it.x, it.y, R, A + W * p, A + W * q); c.stroke(); };
       ring(0, 1, '#0f4a50', 13); ring(0, 1, '#ffffff', 9); c.lineCap = 'butt'; ring(it.b, 1, '#f0483c', 9); ring(it.a, it.b, '#2fc27a', 9); c.lineCap = 'round'; const q = A + W * it.p; c.strokeStyle = '#0f4a50'; c.lineWidth = 5; c.beginPath(); c.moveTo(it.x + Math.cos(q) * (R - 9), it.y + Math.sin(q) * (R - 9)); c.lineTo(it.x + Math.cos(q) * (R + 9), it.y + Math.sin(q) * (R + 9)); c.stroke();
-      if (it.p >= it.a && it.p <= it.b) label(c, '¡Suelta!', it.x, it.y - R - 17, 17, '#fff');
+      if (guided() && it.p >= it.a && it.p <= it.b) label(c, '¡Suelta!', it.x, it.y - R - 17, 17, '#fff');
     } else if (a.k === 'loop') {
       drawItem(c, P, it, G.t); const n = it.e * .5, ux = Math.cos(a.ang), uy = Math.sin(a.ang), wob = Math.sin(G.t * 12) * 2; const ex = it.x + ux * n - uy * wob, ey = it.y + uy * n + ux * wob;
       c.lineWidth = it.r * 1.7; c.strokeStyle = '#c99b58'; c.beginPath(); c.moveTo(it.x, it.y); c.quadraticCurveTo(it.x + ux * n * .5 + uy * 4, it.y + uy * n * .5 - ux * 4, ex, ey); c.stroke(); c.lineWidth = it.r * 1.1; c.strokeStyle = '#f7e6b4'; c.stroke(); disc(c, ex, ey, it.r * 1.1, '#2a1c16');
@@ -292,7 +294,7 @@ function drawAct(c) {
     } else { const n = Math.min(26, a.d * .42), ex = it.x + Math.cos(a.ang) * (12 + n), ey = it.y + Math.sin(a.ang) * (12 + n); soft(c, it.x + Math.cos(a.ang) * 4, it.y + Math.sin(a.ang) * 4, 9, 8, P.light, .9); c.strokeStyle = rgb(mix(P.hair, '30,18,18', .5)); c.lineWidth = 2; c.beginPath(); c.moveTo(it.x, it.y); c.lineTo(ex, ey); c.stroke(); c.save(); c.translate(ex, ey); drawTool(c, 'tweez', P, { closed: 1 }); c.restore(); }
   } else if (G.tool && G.phase === 'treat' && (a || ptr.hover) && G.screen === 'play') { const w = toWorld(ptr.x, ptr.y); c.save(); c.translate(w.x, w.y); if (a && !calmMotion) c.rotate(Math.sin(G.t * 18) * .03); drawTool(c, G.tool, P, { spin: G.spin }); c.restore(); }
 }
-function bar(c, x, y, v, tens) { c.lineCap = 'round'; const s = (q, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x - 34, y); c.lineTo(x - 34 + 68 * q, y); c.stroke(); }; s(1, '#0f4a50', 15); s(1, '#fff', 10); if (v > .02) s(clamp(v), tens > .6 ? '#f0483c' : '#2fc27a', 10); if (tens > .6) label(c, 'Despacio…', x, y - 19, 15, '#ffd35c'); }
+function bar(c, x, y, v, tens) { c.lineCap = 'round'; const s = (q, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x - 34, y); c.lineTo(x - 34 + 68 * q, y); c.stroke(); }; s(1, '#0f4a50', 15); s(1, '#fff', 10); if (v > .02) s(clamp(v), tens > .6 ? '#f0483c' : '#2fc27a', 10); if (guided() && tens > .6) label(c, 'Despacio…', x, y - 19, 15, '#ffd35c'); }
 function label(c, t, x, y, s, col) { c.font = `600 ${s}px Fredoka, sans-serif`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = s * .32; c.strokeStyle = '#0f4a50'; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); }
 function drawParts(c, dt) {
   for (let i = G.parts.length; i--;) {
@@ -324,7 +326,7 @@ function frame(now) {
   X.setTransform(dpr, 0, 0, dpr, 0, 0); X.translate(cam.x, cam.y); X.scale(cam.z, cam.z); X.translate(V.ox, V.oy); X.scale(V.s, V.s);
   const p0 = { x: -V.ox / V.s - 5, y: -V.oy / V.s - 5 }; backdrop(X, p0.x - 60, p0.y - 60, p0.x + vw / V.s + 70, p0.y + vh / V.s + 70);
   const br = calmMotion ? 0 : Math.sin(G.t * 1.6) * 1.2; X.save(); if (!G.act) X.translate(0, br); person(X, true); targets(X); X.restore(); drawAct(X); drawParts(X, dt);
-  if (G.phase === 'peel' && !G.act) { const y = G.peel - 14 - (G.t * 60 % 60); X.strokeStyle = '#fff'; X.lineWidth = 7; X.beginPath(); X.moveTo(190, y + 16); X.lineTo(210, y); X.lineTo(230, y + 16); X.stroke(); }
+  if (guided() && G.phase === 'peel' && !G.act) { const y = G.peel - 14 - (G.t * 60 % 60); X.strokeStyle = '#fff'; X.lineWidth = 7; X.beginPath(); X.moveTo(190, y + 16); X.lineTo(210, y); X.lineTo(230, y + 16); X.stroke(); }
 }
 
 /* ---------- antes / después ---------- */
