@@ -18,7 +18,8 @@ Juego de limpieza facial para móvil. Funciona en el navegador, sin instalar nad
 | Mascarilla | Acabado final | Extender, dejar secar y tirar hacia arriba |
 
 Si aprietas demasiado o tiras muy rápido, baja la calma del cliente, y de ella dependen las estrellas.
-Encadenar aciertos multiplica los puntos. Hay seis clientes y un modo sorpresa sin fin que se va complicando.
+Encadenar aciertos multiplica los puntos. Los dos primeros clientes son guiados: indican qué utensilio usar y dónde. A partir del tercero se juega sin ayuda.
+Hay seis clientes y un modo sorpresa sin fin que se va complicando.
 
 ## Probarlo en local
 
