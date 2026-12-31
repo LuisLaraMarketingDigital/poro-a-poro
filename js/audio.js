@@ -21,7 +21,10 @@ const Snd = {
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(this.out); o.start(t); o.stop(t + d + .02);
   },
   burst(f, d, v) { if (!this.ctx) return; const C = this.ctx, t = C.currentTime, s = C.createBufferSource(), l = C.createBiquadFilter(), g = C.createGain(); s.buffer = this.noise; l.type = 'lowpass'; l.frequency.setValueAtTime(f, t); l.frequency.exponentialRampToValueAtTime(120, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(l).connect(g).connect(this.out); s.start(t, Math.random()); s.stop(t + d); },
-  pop() { this.tone(260, .13, 'sine', .5, 900); this.burst(3000, .16, .35); },
+  pop(r = 12) { const k = clamp(12 / r, .5, 2.2); this.tone(260 * k, .13 / Math.sqrt(k), 'sine', .5, 900 * k); this.burst(3000, .16 / k, .35); },
+  tick2() { this.tone(rnd(1500, 1100), .05, 'sine', .22, 2200); this.burst(5200, .04, .12); },
+  ooze() { this.tone(rnd(190, 120), .16, 'triangle', .16, rnd(420, 260)); this.burst(900, .14, .14); },
+  rip() { this.burst(9000, .3, .7); this.tone(500, .22, 'sawtooth', .08, 1500); },
   squish() { this.tone(180, .2, 'triangle', .3, 420); this.burst(1400, .22, .25); },
   pluck() { this.tone(1400, .08, 'triangle', .3, 500); },
   bad() { this.tone(220, .3, 'sawtooth', .13, 110); },
@@ -30,7 +33,7 @@ const Snd = {
   win() { [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, .6, 'triangle', .17, f, i * .11)); },
   music() {
     const S = [262, 294, 330, 392, 440, 523, 587, 659]; let i = 3;
-    const step = () => { if (!document.hidden && this.ctx.state === 'running') { i = Math.max(0, Math.min(7, i + Math.floor(Math.random() * 5) - 2)); this.tone(S[i], 1.5, 'sine', .035); if (Math.random() < .4) this.tone(S[i % 4] / 2, 2.4, 'triangle', .03); } setTimeout(step, 420 + Math.floor(Math.random() * 3) * 210); }; step();
+    const step = () => { if (!document.hidden && !this.quiet && this.ctx.state === 'running') { i = Math.max(0, Math.min(7, i + Math.floor(Math.random() * 5) - 2)); this.tone(S[i], 1.5, 'sine', .035); if (Math.random() < .4) this.tone(S[i % 4] / 2, 2.4, 'triangle', .03); } setTimeout(step, 420 + Math.floor(Math.random() * 3) * 210); }; step();
   },
 };
 const buzz = p => { try { navigator.vibrate?.(p); } catch (e) {} };

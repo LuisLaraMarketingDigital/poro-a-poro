@@ -15,19 +15,20 @@ const SKINS = [
   { skin: '138,88,62', shade: '84,46,30', light: '184,128,96', blush: '156,62,50', lip: '128,54,56' },
   { skin: '250,214,196', shade: '214,144,128', light: '255,242,234', blush: '246,128,126', lip: '214,98,108' },
 ];
-/* n: suciedad, espinillas, espinillas grandes, puntos negros, pelillos */
+/* n: suciedad, espinillas, espinillas grandes, puntos negros, pelillos
+   x: racimos de puntos blancos (wh), poros gigantes, quistes, pelos enquistados (ing) y nariz para la tira (sb) */
 const PEOPLE = [
-  { name: 'Lola', line: 'Vengo de un festival con barro. No preguntes.', ...SKINS[0], eye: '74,130,96', hair: '122,62,34', style: 'long', band: '255,107,94', top: 'bow', lash: 1, freckles: 1, mask: '92,190,160', n: [5, 5, 0, 0, 0] },
-  { name: 'Bruno', line: 'Soy mecánico. La grasa del motor también cuenta, ¿no?', ...SKINS[1], eye: '92,58,34', hair: '44,30,26', style: 'short', band: '255,211,92', top: 'plain', stubble: 1, mask: '70,84,92', n: [7, 3, 0, 8, 4] },
-  { name: 'Aisha', line: 'Mañana me caso y ha salido un volcán en mi frente.', ...SKINS[3], eye: '66,38,24', hair: '30,20,22', style: 'curly', band: '255,255,255', top: 'ears', lash: 1, mask: '236,178,74', n: [4, 6, 1, 7, 0] },
-  { name: 'Mateo', line: 'Mi entrecejo tiene vida propia. Ayuda.', ...SKINS[2], eye: '60,40,28', hair: '34,24,22', style: 'short', band: '255,107,94', top: 'plain', stubble: 1, bushy: 1, mask: '92,190,160', n: [5, 6, 1, 9, 8] },
-  { name: 'Carmen', line: 'Sesenta años y aún me salen granos. ¡Qué juventud!', ...SKINS[4], eye: '84,120,150', hair: '214,214,220', style: 'bun', band: '52,150,146', top: 'bow', lash: 1, wrinkle: 1, mask: '240,130,150', n: [6, 6, 2, 12, 6] },
-  { name: 'Kenji', line: 'Llevo tres semanas jugando sin ver la luz del sol.', ...SKINS[0], eye: '52,34,28', hair: '32,28,36', style: 'long', band: '255,211,92', top: 'ears', mask: '70,84,92', n: [8, 9, 3, 15, 8] },
+  { name: 'Lola', line: 'Vengo de un festival con barro. No preguntes.', ...SKINS[0], eye: '74,130,96', hair: '122,62,34', style: 'long', band: '255,107,94', top: 'bow', lash: 1, freckles: 1, mask: '92,190,160', n: [5, 4, 0, 0, 0], x: { wh: 1, sb: 1 } },
+  { name: 'Bruno', line: 'Soy mecánico. La grasa del motor también cuenta, ¿no?', ...SKINS[1], eye: '92,58,34', hair: '44,30,26', style: 'short', band: '255,211,92', top: 'plain', stubble: 1, mask: '70,84,92', n: [7, 3, 0, 6, 3], x: { giant: 1, cyst: 1, ing: 1 } },
+  { name: 'Aisha', line: 'Mañana me caso y ha salido un volcán en mi frente.', ...SKINS[3], eye: '66,38,24', hair: '30,20,22', style: 'curly', band: '255,255,255', top: 'ears', lash: 1, mask: '236,178,74', n: [4, 5, 1, 6, 0], x: { wh: 1, sb: 1, giant: 1, cyst: 1 } },
+  { name: 'Mateo', line: 'Mi entrecejo tiene vida propia. Ayuda.', ...SKINS[2], eye: '60,40,28', hair: '34,24,22', style: 'short', band: '255,107,94', top: 'plain', stubble: 1, bushy: 1, mask: '92,190,160', n: [5, 5, 1, 6, 6], x: { sb: 1, giant: 1, ing: 2, cyst: 1 } },
+  { name: 'Carmen', line: 'Sesenta años y aún me salen granos. ¡Qué juventud!', ...SKINS[4], eye: '84,120,150', hair: '214,214,220', style: 'bun', band: '52,150,146', top: 'bow', lash: 1, wrinkle: 1, mask: '240,130,150', n: [6, 5, 1, 7, 5], x: { wh: 2, sb: 1, giant: 2, ing: 1, cyst: 1 } },
+  { name: 'Kenji', line: 'Llevo tres semanas jugando sin ver la luz del sol.', ...SKINS[0], eye: '52,34,28', hair: '32,28,36', style: 'long', band: '255,211,92', top: 'ears', mask: '70,84,92', n: [8, 6, 2, 9, 5], x: { wh: 2, sb: 1, giant: 2, ing: 2, cyst: 2 } },
 ];
 function randomPerson(round) {
   const p = a => a[Math.floor(Math.random() * a.length)], style = p(['long', 'short', 'curly', 'bun']);
   const k = Math.min(round, 8);
-  return { name: 'Cliente sorpresa', line: 'Cada visita es distinta y un poco más difícil. ¿Quién vendrá hoy?', ...p(SKINS), eye: p(['74,130,96', '92,58,34', '84,120,150', '52,34,28']), hair: p(['122,62,34', '44,30,26', '206,150,84', '178,70,40', '210,210,216']), style, band: p(['255,107,94', '255,211,92', '52,150,146', '255,255,255']), top: p(['bow', 'ears', 'plain']), lash: style !== 'short', stubble: style === 'short', freckles: Math.random() < .4, bushy: Math.random() < .3, mask: p(['92,190,160', '70,84,92', '236,178,74', '240,130,150']), n: [5 + (k >> 1), 5 + (k >> 1), 1 + (k >> 2), 7 + k, 4 + (k >> 1)] };
+  return { name: 'Cliente sorpresa', line: 'Cada visita es distinta y un poco más difícil. ¿Quién vendrá hoy?', ...p(SKINS), eye: p(['74,130,96', '92,58,34', '84,120,150', '52,34,28']), hair: p(['122,62,34', '44,30,26', '206,150,84', '178,70,40', '210,210,216']), style, band: p(['255,107,94', '255,211,92', '52,150,146', '255,255,255']), top: p(['bow', 'ears', 'plain']), lash: style !== 'short', stubble: style === 'short', freckles: Math.random() < .4, bushy: Math.random() < .3, mask: p(['92,190,160', '70,84,92', '236,178,74', '240,130,150']), n: [5 + (k >> 1), 4 + (k >> 2), 1 + (k >> 2), 6 + (k >> 1), 3 + (k >> 2)], x: { wh: 1 + (k >> 2), sb: 1, giant: 1 + (k >> 2), ing: 1 + (k >> 2), cyst: 1 + (k >> 3) } };
 }
 
 const FACE = new Path2D();
@@ -173,8 +174,33 @@ function drawMouth(c, P, sm, op) {
 }
 
 /* ---------- imperfecciones ---------- */
+function heart(c, x, y, s) { c.beginPath(); c.moveTo(x, y + s); c.bezierCurveTo(x - s * 1.7, y - s * .2, x - s * .8, y - s * 1.3, x, y - s * .4); c.bezierCurveTo(x + s * .8, y - s * 1.3, x + s * 1.7, y - s * .2, x, y + s); c.fill(); }
+/* pelo enroscado bajo la piel; k = parte que queda por desenroscar */
+function coil(c, x, y, R, k) { c.beginPath(); for (let i = 0; i <= 44; i++) { const q = i / 44 * k, a = q * TAU * 2.6; c.lineTo(x + Math.cos(a) * R * (.14 + q * .86), y + Math.sin(a) * R * (.14 + q * .86)); } c.stroke(); }
+const plugCol = it => it.gold ? ['#b9790c', '#ffd54a', '#fff0a8'] : ['#c99b58', '#f7e6b4', '#2a1c16'];
 function drawItem(c, P, it, t) {
+  const g = it.born ? clamp((t - it.born) / .45) : 1; if (g >= 1) return drawItemFull(c, P, it, t);
+  c.save(); c.translate(it.x, it.y); c.scale(g, g); c.translate(-it.x, -it.y); drawItemFull(c, P, it, t); c.restore();
+}
+function drawItemFull(c, P, it, t) {
   const { x, y, r } = it;
+  if (it.t === 'sb') { for (const [a, b, s] of it.dots) { disc(c, a, b, s + .9, rgb(P.shade, .45)); disc(c, a, b, s, rgb(mix(P.shade, '40,26,20', .62), .9)); disc(c, a - s * .3, b - s * .3, s * .3, 'rgba(255,240,220,.4)'); } return; }
+  if (it.t === 'wh') {
+    soft(c, x, y + 1, r * 2, r * 1.8, P.shade, .55); const g = c.createRadialGradient(x - r * .35, y - r * .4, 0, x, y, r);
+    if (it.pearl) { g.addColorStop(0, '#fff'); g.addColorStop(.45, '#ffd9ee'); g.addColorStop(.75, '#c9e6ff'); g.addColorStop(1, '#a99ad6'); soft(c, x, y, r * 3, r * 3, '255,240,255', .3 + .3 * Math.sin(t * 4)); } else { g.addColorStop(0, '#fff'); g.addColorStop(.6, '#fdf3d8'); g.addColorStop(1, rgb(mix(P.skin, '236,206,150', .55))); }
+    disc(c, x, y, r, g); return;
+  }
+  if (it.t === 'ing') {
+    soft(c, x, y, r * 2.3, r * 2.2, '222,64,58', .6); const g = c.createRadialGradient(x - r * .3, y - r * .4, 1, x, y, r * 1.25); g.addColorStop(0, rgb(mix(P.light, '255,176,156', .35))); g.addColorStop(1, rgb(mix(P.skin, '214,84,76', .5))); disc(c, x, y, r * 1.25, g);
+    c.strokeStyle = rgb(mix(P.hair, '30,18,18', .5), .85); c.lineWidth = 2.1; coil(c, x, y, r * .86, 1 - (it.prog || 0)); soft(c, x - r * .45, y - r * .6, r * .5, r * .3, '255,255,255', .8); return;
+  }
+  if (it.t === 'cyst') {
+    const v = .45 + it.v * .55, p = it.p || 0, sh = p > .86 ? 1.3 : 0, X = x + Math.sin(t * 60) * sh, Y = y + Math.cos(t * 53) * sh, R = r * v * (1 + p * .16);
+    soft(c, X, Y, R * 2.2, R * 2.1, '206,54,60', .55); soft(c, X + R * .3, Y + R * .75, R * 1.3, R * .9, '110,20,34', .45);
+    let g = c.createRadialGradient(X - R * .35, Y - R * .45, R * .1, X, Y, R * 1.08); g.addColorStop(0, rgb(mix(P.light, '255,190,176', .4))); g.addColorStop(.6, rgb(mix(P.skin, '222,92,86', .55))); g.addColorStop(1, rgb(mix(P.skin, '168,44,58', .66))); disc(c, X, Y, R * 1.05, g);
+    soft(c, X, Y, R * .75, R * .7, '255,236,176', .55 * it.v); disc(c, X, Y - R * .06, 3.2 + p * 3.4, rgb(mix(P.shade, '70,16,24', .5))); disc(c, X, Y - R * .06, 2.2 + p * 2.8, it.v < 1 ? '#f7e6a8' : '#e9cf94');
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(X - R * .42, Y - R * .55, R * .24, R * .12, -.7, 0, TAU); c.fill(); return;
+  }
   if (it.t === 'red') { soft(c, x, y, r * 2.1, r * 2, '220,50,50', .62 * it.v); soft(c, x, y, r * .8, r * .8, '170,25,35', .6 * it.v); return; }
   if (it.t === 'hair') {
     if (it.held) return; c.strokeStyle = rgb(mix(P.hair, '30,18,18', .5)); c.lineWidth = 2.3; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + it.dx * .5 + 3, y + it.dy * .6, x + it.dx, y + it.dy); c.stroke(); disc(c, x, y, 2, rgb(P.shade, .8)); return;
@@ -182,7 +208,8 @@ function drawItem(c, P, it, t) {
   if (it.t === 'bh') {
     const o = it.open, R = r * (1 + o * .5);
     soft(c, x, y, R * 2.4, R * 2.3, P.shade, .5 + o * .2);
-    disc(c, x, y, R, rgb(mix(P.shade, '40,20,16', .55))); disc(c, x, y + .6, R * .8, '#231814'); disc(c, x - R * .3, y - R * .3, R * .24, `rgba(255,240,220,${.35 + o * .5})`);
+    disc(c, x, y, R, rgb(mix(P.shade, '40,20,16', .55))); disc(c, x, y + .6, R * .8, it.gold ? '#c98a12' : '#231814'); if (it.gold) disc(c, x, y, R * .55, '#ffd54a');
+    if (it.e > 5) { const [a, b, d] = plugCol(it); disc(c, x, y - 1, R * .95, a); disc(c, x, y - 2, R * .8, b); disc(c, x, y - 3, R * .5, d); } disc(c, x - R * .3, y - R * .3, R * .24, `rgba(255,240,220,${.35 + o * .5})`);
     if (o >= 1) { c.strokeStyle = rgb(P.light, .9); c.lineWidth = 1.4; c.beginPath(); c.arc(x, y, R + 1.4, .4, 2.6); c.stroke(); } return;
   }
   // espinilla
@@ -190,7 +217,8 @@ function drawItem(c, P, it, t) {
   soft(c, X, Y, R * 2.7, R * 2.6, '222,48,46', .62); soft(c, X + R * .3, Y + R * .7, R * 1.3, R, '120,16,26', .4);
   let g = c.createRadialGradient(X - R * .35, Y - R * .4, R * .1, X, Y, R); g.addColorStop(0, rgb(mix(P.light, '255,170,150', .45))); g.addColorStop(.55, rgb(mix(P.skin, '226,58,56', .7))); g.addColorStop(1, rgb(mix(P.skin, '190,40,44', .72)));
   disc(c, X, Y, R, g);
-  const h = R * (.46 + p * .16); g = c.createRadialGradient(X - h * .3, Y - h * .4 - R * .08, 0, X, Y - R * .08, h); g.addColorStop(0, '#fffdf0'); g.addColorStop(.7, '#fbeeb8'); g.addColorStop(1, '#e8bd72'); disc(c, X, Y - R * .08, h, g);
+  const h = R * (.46 + p * .16); g = c.createRadialGradient(X - h * .3, Y - h * .4 - R * .08, 0, X, Y - R * .08, h); g.addColorStop(0, '#fffdf0'); g.addColorStop(.7, '#fbeeb8'); g.addColorStop(1, '#e8bd72');
+  if (it.heart) { c.fillStyle = '#c43a58'; heart(c, X, Y, h * 1.05); c.fillStyle = '#ffe3ea'; heart(c, X, Y - .5, h * .82); } else disc(c, X, Y - R * .08, h, g);
   c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.ellipse(X - R * .4, Y - R * .52, R * .2, R * .12, -.7, 0, TAU); c.fill();
 }
 
@@ -225,8 +253,37 @@ function drawTool(c, id, P, o = {}) {
   } else if (id === 'roll') {
     c.strokeStyle = '#d3a24c'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, -36); c.lineTo(24, -36); c.lineTo(34, 0); c.lineTo(24, 36); c.lineTo(0, 36); c.stroke(); rod(c, 34, 140, 15, '92,190,150'); rod(c, 30, 46, 19, '222,178,92');
     c.rotate(Math.PI / 2); rod(c, -32, 32, 32, '104,196,156'); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 2; const k = ((o.spin || 0) % 24 + 24) % 24; c.beginPath(); c.moveTo(-22, -12 + k); c.quadraticCurveTo(0, -16 + k, 20, -9 + k); c.stroke();
+  } else if (id === 'strip') {
+    c.rotate(-(o.rot ?? .88) - .2); if (o.flat) { c.translate(16, 24); c.scale(.72, .9); } stripShape(c); c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent'; stripFace(c);
   } else if (id === 'mask') {
     rod(c, 44, 156, 13, '150,96,60'); rod(c, 30, 56, 26, '222,178,92'); c.fillStyle = '#f2e2cb'; c.beginPath(); c.moveTo(36, -14); c.lineTo(6, -25); c.lineTo(6, 25); c.lineTo(36, 14); c.fill(); c.fillStyle = rgb(P.mask); c.beginPath(); c.moveTo(16, -23); c.bezierCurveTo(-22, -30, -22, 30, 16, 23); c.quadraticCurveTo(6, 0, 16, -23); c.fill(); c.shadowColor = 'transparent'; soft(c, -4, -10, 8, 8, '255,255,255', .8);
   }
+  c.restore();
+}
+
+/* ---------- tira de nariz (centrada en 0,0) ---------- */
+function stripShape(c, lift = 0) { const u = lift * 30; c.beginPath(); c.moveTo(-62, 6 - u * .3); c.bezierCurveTo(-56, -20 - u, -26, -25 - u, 0, -27 - u * 1.3); c.bezierCurveTo(26, -25 - u, 56, -20 - u, 62, 6 - u * .3); c.bezierCurveTo(60, 22, 40, 25, 24, 21); c.quadraticCurveTo(0, 14 - u * .4, -24, 21); c.bezierCurveTo(-40, 25, -60, 22, -62, 6 - u * .3); c.closePath(); }
+function stripFace(c, lift = 0) { c.save(); c.clip(); for (let i = -6; i < 7; i++) for (let j = -3; j < 4; j++) disc(c, i * 10 + (j & 1) * 5, j * 8, 1.6, '#c3e2e8'); soft(c, -18, -14, 34, 9, '255,255,255', 1); c.restore(); stripShape(c, lift); c.strokeStyle = '#9ccbd4'; c.lineWidth = 2; c.stroke(); }
+function drawStrip(c, x, y, lift = 0) { c.save(); c.translate(x, y); c.shadowColor = 'rgba(50,14,20,.4)'; c.shadowBlur = 8 + lift * 22; c.shadowOffsetY = 3 + lift * 16; stripShape(c, lift); c.fillStyle = '#f4fcfd'; c.fill(); c.shadowColor = 'transparent'; stripFace(c, lift); c.restore(); }
+/* reverso de la tira, con todo lo que ha arrancado */
+function drawStripBack(c, spikes) {
+  c.save(); c.shadowColor = 'rgba(40,10,20,.45)'; c.shadowBlur = 20; c.shadowOffsetY = 10; stripShape(c); c.fillStyle = '#e3f1f3'; c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#9ccbd4'; c.lineWidth = 2; c.stroke(); c.lineCap = 'round';
+  for (const [x, y, h, w] of spikes) { c.strokeStyle = '#c99b58'; c.lineWidth = w + 1.2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + x * .06, y - h); c.stroke(); c.strokeStyle = '#f7e6b4'; c.lineWidth = w; c.stroke(); disc(c, x + x * .06, y - h, w * .62, '#2a1c16'); } c.restore();
+}
+
+/* ---------- colección ---------- */
+const ALBUM = [
+  ['pim', 'Espinilla'], ['big', 'Espinilla gigante'], ['cyst', 'Quiste'], ['bh', 'Punto negro'], ['giant', 'Tapón gigante'], ['wh', 'Punto blanco'],
+  ['hair', 'Pelillo'], ['ing', 'Pelo enquistado'], ['strip', 'Tira de nariz'], ['heart', 'Espinilla corazón', 1], ['gold', 'Tapón dorado', 1], ['pearl', 'Perla', 1],
+];
+function specimen(c, id, S) {
+  const P = PEOPLE[0], k = S / 80; c.save(); c.scale(k, k); c.translate(40, 40); c.lineCap = c.lineJoin = 'round';
+  const it = { x: 0, y: 2, p: .35 };
+  if (id === 'pim') drawItem(c, P, { ...it, t: 'pim', r: 14 }, 0); else if (id === 'big') drawItem(c, P, { ...it, t: 'pim', r: 20 }, 0); else if (id === 'heart') drawItem(c, P, { ...it, t: 'pim', r: 18, heart: 1 }, 0);
+  else if (id === 'cyst') drawItem(c, P, { ...it, t: 'cyst', r: 24, v: 1 }, 0); else if (id === 'ing') drawItem(c, P, { ...it, t: 'ing', r: 17 }, 0);
+  else if (id === 'wh') for (const [x, y] of [[-12, -6], [2, -12], [13, -1], [-3, 4], [9, 13], [-13, 12]]) drawItem(c, P, { t: 'wh', x, y, r: 6 }, 0); else if (id === 'pearl') drawItem(c, P, { t: 'wh', x: 0, y: 0, r: 15, pearl: 1 }, .4);
+  else if (id === 'hair') { c.scale(1.7, 1.7); for (const [x, y, d] of [[-9, 6, 5], [0, 9, -4], [9, 5, 6]]) drawItem(c, P, { t: 'hair', x, y, dx: d, dy: -15 }, 0); }
+  else if (id === 'strip') { c.scale(.56, .56); const s = []; for (let i = 0; i < 16; i++) s.push([-44 + i * 6, 6 + (i * 5 % 9), 10 + (i * 7 % 13), 3]); drawStripBack(c, s); }
+  else { const [a, b, d] = plugCol({ gold: id === 'gold' }), n = id === 'bh' ? 10 : 24, w = id === 'bh' ? 8 : 11; c.rotate(-.7); for (const [q, col] of [[w + 3, a], [w, b]]) { c.strokeStyle = col; c.lineWidth = q; c.beginPath(); c.moveTo(-n, 3); c.quadraticCurveTo(0, -9, n, 2); c.stroke(); } disc(c, n, 2, w * .62, d); }
   c.restore();
 }
