@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Poro a Poro</title>
-<meta name="claude:search" content="Juego de limpieza facial para móvil, en español. Atiendes a clientes en una cabina de spa: espuma, agua, vapor, extractor de puntos negros, bastoncillos para espinillas, pinzas, rodillo de jade y mascarilla peel-off. Ilustración colorida en tonos aguamarina y coral. También: simulador de spa, pimple popper, juego relajante.">
+<meta name="claude:search" content="Juego de limpieza facial para móvil, en español. Atiendes a clientes en una cabina de spa: espuma, agua, vapor, extractor de puntos negros, bastoncillos para espinillas, pinzas, rodillo de jade y mascarilla peel-off. Incluye tira de nariz, quistes, pelos enquistados, una colección de piezas con récords y un modo relax sin final. Ilustración colorida en tonos aguamarina y coral. También: simulador de spa, pimple popper, juego relajante.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7fcfca">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,12 +29,14 @@
     </div>
     <p id="cline"></p>
     <button id="play" class="big">Empezar</button>
+    <div class="row extra"><button id="albumB" class="big alt">Colección <small id="albumN"></small></button><button id="relax" class="big alt">Relax</button></div>
   </div>
 </section>
 
 <section id="hud">
   <div class="bar">
     <button id="home" class="round" aria-label="Salir al menú"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 5l8 6.5V19h-5v-5H9v5H4z"/></svg></button>
+    <div class="zen">Extracciones</div>
     <div class="meters">
       <div class="meter"><span>Limpieza</span><i><b id="mclean"></b></i></div>
       <div class="meter calm"><span>Calma</span><i><b id="mcalm"></b></i></div>
@@ -44,6 +46,14 @@
   <div id="hint" role="status"></div>
 </section>
 <nav id="tray" aria-label="Utensilios"></nav>
+
+<section id="album">
+  <div class="card">
+    <div class="who"><div><h2>Colección</h2><p id="albumT"></p></div><button id="albumX" class="round" aria-label="Cerrar la colección"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ul id="records"></ul>
+    <ul id="cards"></ul>
+  </div>
+</section>
 
 <section id="result">
   <div class="card">

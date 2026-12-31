@@ -11,14 +11,19 @@ Juego de limpieza facial para móvil. Funciona en el navegador, sin instalar nad
 | Espuma | Cubrir la suciedad | Frotar |
 | Agua | Aclarar espuma y suciedad | Frotar |
 | Vapor | Abrir los poros con puntos negros | Mantener cerca |
-| Extractor | Sacar puntos negros | Mantener y tirar despacio |
+| Tira | Limpiar la nariz de golpe (y los puntos negros con el poro abierto) | Tocar, esperar y dar un tirón rápido |
+| Extractor | Sacar puntos negros y tapones gigantes | Mantener y tirar despacio |
+| Extractor | Sacar puntos blancos | Arrastrar por encima |
 | Bastones | Quitar espinillas | Mantener y soltar en la zona verde |
+| Bastones | Vaciar quistes | Apretar y aflojar para seguir en la zona verde |
 | Pinzas | Arrancar pelillos | Tocar y tirar |
+| Pinzas | Desenroscar pelos enquistados | Hacer círculos |
 | Rodillo | Calmar rojeces | Frotar |
 | Mascarilla | Acabado final | Extender, dejar secar y tirar hacia arriba |
 
 Si aprietas demasiado o tiras muy rápido, baja la calma del cliente, y de ella dependen las estrellas.
 Encadenar aciertos multiplica los puntos. Los dos primeros clientes son guiados: indican qué utensilio usar y dónde. A partir del tercero se juega sin ayuda.
+La **colección** guarda cada pieza que sacas, tus récords y tres piezas raras. El **modo relax** no tiene puntos, calma ni final.
 Hay seis clientes y un modo sorpresa sin fin que se va complicando.
 
 ## Probarlo en local
